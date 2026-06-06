@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # MindReader Harness - Multi-Tool Installer Script
-# Auto-detects and integrates with Claude (.claude/CLAUDE.md), Cursor (.cursorrules), Codex (.codex/), and Antigravity
+# Auto-detects and integrates with Claude (.claude/), Cursor (.cursorrules), Codex (.codex/), and Antigravity
 
 set -e
 
@@ -16,16 +16,31 @@ echo -e "${BLUE}[MindReader-Harness]${NC} Initializing installer..."
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 
-# 1. Claude Integration (.claude/CLAUDE.md)
+# Helper function to create symlinks relatively
+link_skill_components() {
+    local target_dir="$1"
+    mkdir -p "$target_dir/agents" "$target_dir/skills"
+    
+    # Symlink agents
+    ln -sf "../../.mindreader/agents/context-filler.md" "$target_dir/agents/context-filler.md"
+    ln -sf "../../.mindreader/agents/requirement-interviewer.md" "$target_dir/agents/requirement-interviewer.md"
+    
+    # Symlink skills
+    ln -sf "../../.mindreader/skills/mindreader-orchestrator.md" "$target_dir/skills/mindreader-orchestrator.md"
+}
+
+# 1. Claude Integration (.claude/ & CLAUDE.md)
 CLAUDE_DIR="$PROJECT_ROOT/.claude"
 CLAUDE_FILE="$CLAUDE_DIR/CLAUDE.md"
-mkdir -p "$CLAUDE_DIR"
+
+echo -e "${BLUE}[Claude]${NC} Integrating native plugin structure..."
+link_skill_components "$CLAUDE_DIR"
 
 CLAUDE_INTEGRATION="
 # MindReader Harness Integration
-All prompts are intercepted and routed by [.mindreader/skills/mindreader-orchestrator.md](file://../.mindreader/skills/mindreader-orchestrator.md).
-- Use \`/auto\` to trigger [context-filler](file://../.mindreader/agents/context-filler.md).
-- Use \`/ask\` to trigger [requirement-interviewer](file://../.mindreader/agents/requirement-interviewer.md).
+All prompts are intercepted and routed by [skills/mindreader-orchestrator.md](file://skills/mindreader-orchestrator.md).
+- Use \`/auto\` to trigger [context-filler](file://agents/context-filler.md).
+- Use \`/ask\` to trigger [requirement-interviewer](file://agents/requirement-interviewer.md).
 "
 
 if [ -f "$CLAUDE_FILE" ]; then
@@ -62,16 +77,18 @@ else
     echo -e "${GREEN}[Cursor]${NC} Created and integrated $CURSOR_FILE."
 fi
 
-# 3. Codex Integration (.codex/rules.md)
+# 3. Codex Integration (.codex/ & rules.md)
 CODEX_DIR="$PROJECT_ROOT/.codex"
 CODEX_FILE="$CODEX_DIR/rules.md"
-mkdir -p "$CODEX_DIR"
+
+echo -e "${BLUE}[Codex]${NC} Integrating native plugin structure..."
+link_skill_components "$CODEX_DIR"
 
 CODEX_INTEGRATION="
 # MindReader Harness Integration
-Prompts are processed based on rules in [.mindreader/skills/mindreader-orchestrator.md](file://../.mindreader/skills/mindreader-orchestrator.md).
-- Auto-fill Mode (/auto): Directives in [.mindreader/agents/context-filler.md](file://../.mindreader/agents/context-filler.md).
-- Interview Mode (/ask): Directives in [.mindreader/agents/requirement-interviewer.md](file://../.mindreader/agents/requirement-interviewer.md).
+Prompts are processed based on rules in [skills/mindreader-orchestrator.md](file://skills/mindreader-orchestrator.md).
+- Auto-fill Mode (/auto): Directives in [agents/context-filler.md](file://agents/context-filler.md).
+- Interview Mode (/ask): Directives in [agents/requirement-interviewer.md](file://agents/requirement-interviewer.md).
 "
 
 if [ -f "$CODEX_FILE" ]; then

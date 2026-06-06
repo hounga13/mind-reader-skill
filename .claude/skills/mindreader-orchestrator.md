@@ -1,0 +1,1 @@
+../../.mindreader/skills/mindreader-orchestrator.md
