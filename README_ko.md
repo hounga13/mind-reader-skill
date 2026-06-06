@@ -46,17 +46,17 @@ graph TD
 ## 🚀 디렉토리 구조
 
 ```text
-.mindreader/
 ├── README.md                          # 영문 사용자 가이드
 ├── README_ko.md                       # 본 파일 (한국어 가이드)
 ├── README_es.md                       # 스페인어 사용자 가이드
-├── install.sh                         # 멀티 툴 연동용 설치 스크립트
-├── test_harness.py                    # 로컬 에뮬레이션 테스트 도구
-├── agents/
-│   ├── context-filler.md              # 자율 채움 모드 에이전트 계약서
-│   └── requirement-interviewer.md     # 빌드업 인터뷰 모드 에이전트 계약서
-└── skills/
-    └── mindreader-orchestrator.md        # 프롬프트 인터셉트 및 라우터 정의
+└── .mindreader/
+    ├── install.sh                     # 멀티 툴 연동용 설치 스크립트
+    ├── test_harness.py                # 로컬 에뮬레이션 테스트 도구
+    ├── agents/
+    │   ├── context-filler.md          # 자율 채움 모드 에이전트 계약서
+    │   └── requirement-interviewer.md # 빌드업 인터뷰 모드 에이전트 계약서
+    └── skills/
+        └── mindreader-orchestrator.md    # 프롬프트 인터셉트 및 라우터 정의
 ```
 
 ---

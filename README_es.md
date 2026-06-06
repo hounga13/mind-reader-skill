@@ -46,17 +46,17 @@ graph TD
 ## 🚀 Estructura de Directorios
 
 ```text
-.mindreader/
 ├── README.md                          # Guía de usuario en Inglés
 ├── README_ko.md                       # Guía de usuario en Coreano
 ├── README_es.md                       # 본 파일 (Guía de usuario en Español)
-├── install.sh                         # Instalador multi-herramienta
-├── test_harness.py                    # Herramienta de simulación local
-├── agents/
-│   ├── context-filler.md              # Contrato e instrucciones de Context Filler
-│   └── requirement-interviewer.md     # Contrato e instrucciones de Interviewer
-└── skills/
-    └── mindreader-orchestrator.md     # Enrutador e interceptor de prompts
+└── .mindreader/
+    ├── install.sh                     # Instalador multi-herramienta
+    ├── test_harness.py                # Herramienta de simulación local
+    ├── agents/
+    │   ├── context-filler.md          # Contrato e instrucciones de Context Filler
+    │   └── requirement-interviewer.md # Contrato e instrucciones de Interviewer
+    └── skills/
+        └── mindreader-orchestrator.md # Enrutador e interceptor de prompts
 ```
 
 ---

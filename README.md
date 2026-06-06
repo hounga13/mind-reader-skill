@@ -48,17 +48,17 @@ When the request is too vague to guess safely. It stops and conducts a brief int
 ## 🚀 Directory Structure
 
 ```text
-.mindreader/
 ├── README.md                          # This file (English)
 ├── README_ko.md                       # Korean User Guide
 ├── README_es.md                       # Spanish User Guide
-├── install.sh                         # Multi-tool Installer
-├── test_harness.py                    # Dry-run Simulation Tool
-├── agents/
-│   ├── context-filler.md              # Auto-fill Contract & Directives
-│   └── requirement-interviewer.md     # Interviewer Contract & Directives
-└── skills/
-    └── mindreader-orchestrator.md     # Request Interception Router
+└── .mindreader/
+    ├── install.sh                     # Multi-tool Installer
+    ├── test_harness.py                # Dry-run Simulation Tool
+    ├── agents/
+    │   ├── context-filler.md          # Auto-fill Contract & Directives
+    │   └── requirement-interviewer.md # Interviewer Contract & Directives
+    └── skills/
+        └── mindreader-orchestrator.md # Request Interception Router
 ```
 
 ---
