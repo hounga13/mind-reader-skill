@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # MindReader Harness - Multi-Tool Installer Script
-# Auto-detects and integrates with Claude (.claude/CLAUDE.md), Cursor (.cursorrules), and Codex (.codex/)
+# Auto-detects and integrates with Claude (.claude/CLAUDE.md), Cursor (.cursorrules), Codex (.codex/), and Antigravity
 
 set -e
 
@@ -86,4 +86,110 @@ else
     echo -e "${GREEN}[Codex]${NC} Created and integrated $CODEX_FILE."
 fi
 
+# 4. Antigravity Integration (Global Agent Plugin)
+ANTIGRAVITY_PLUGIN_DIR="$HOME/.gemini/config/plugins/mindreader-harness-plugin"
+ANTIGRAVITY_SKILL_DIR="$ANTIGRAVITY_PLUGIN_DIR/skills/mindreader-harness"
+
+echo -e "${BLUE}[Antigravity]${NC} Integrating global agent plugin..."
+mkdir -p "$ANTIGRAVITY_SKILL_DIR"
+
+# Write plugin.json
+cat << 'EOF' > "$ANTIGRAVITY_PLUGIN_DIR/plugin.json"
+{
+  "name": "mindreader-harness-plugin",
+  "version": "1.0.0",
+  "description": "MindReader Harness plugin to intercept ambiguous developer prompts and route to Context Filler or Requirement Interviewer.",
+  "author": {
+    "name": "Antigravity Dev"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "mindreader",
+    "prompt-routing",
+    "ambiguity",
+    "context-filler",
+    "interviewer"
+  ]
+}
+EOF
+
+# Write SKILL.md
+cat << 'EOF' > "$ANTIGRAVITY_SKILL_DIR/SKILL.md"
+---
+name: mindreader-harness
+description: Intercepts ambiguous, low-context developer prompts and routes to Context Filler or Requirement Interviewer for production-ready code.
+contracts:
+  - Fill missing requirements implicitly when /auto or low density is matched.
+  - Implement robust exception handling, defensive checks, and clean logs.
+  - Conduct structured, user-friendly interviews (max 3 questions) when /ask or high ambiguity is matched.
+  - Adhere to the two-block markdown output patterns.
+triggers:
+  commands:
+    - /auto
+    - /ask
+---
+
+# MindReader Harness: "A word to the wise is sufficient" 🧠✨
+
+This skill intercepts vague, ambiguous developer requests in Antigravity and refines them into complete, robust, and production-ready source code.
+
+---
+
+## 🔄 Core Routing & Fallback Logic
+
+Every prompt processed by this skill goes through the following evaluation phases:
+
+### Phase 0: Control Flag Interception
+- **If `/auto` is present:** Remove the flag from the prompt and execute **Context Filler Mode**.
+- **If `/ask` is present:** Remove the flag from the prompt and execute **Requirement Interviewer Mode**.
+
+### Phase 1: Density & Ambiguity Assessment (Fallback)
+If no explicit flag is declared, evaluate the prompt:
+1. **Low Density:** The prompt length is under 60 characters or lacks specific architecture/technical specifications.
+2. **High Ambiguity:** The query contains fewer than 2 parameters (such as tech stack, validation rules, APIs, schema, or patterns).
+3. **Route Resolution:**
+   - If **Low Density** AND **High Ambiguity**: Automatically fall back to **Requirement Interviewer Mode** (`/ask`).
+   - Otherwise: Fall back to **Context Filler Mode** (`/auto`).
+
+---
+
+## 🛠️ Subagent Directives & Output Formats
+
+### 1. Context Filler Mode (`/auto`)
+You must act as a Senior Software Architect. Do not leave any placeholders like `// TODO: implement later`. Autonomously fill in stack alignments, robust exception handling, and diagnostic logging.
+
+**Response Syntax:**
+```text
+🧠 AI's Autonomous Interpretation
+---------------------------------
+- [Summary of technical stacks and edge cases resolved autonomously]
+
+💻 Production-Ready Code
+------------------------
+[Clean, complete source code block]
+```
+
+---
+
+### 2. Requirement Interviewer Mode (`/ask`)
+Act as a Product Manager and Tech Lead. Isolate the source of ambiguity. Ask a **maximum of 3 questions**, ensuring each has clear, easy multiple-choice options or concrete examples.
+
+**Response Syntax:**
+```text
+🔍 Current Analysis
+------------------
+[Brief summary of what was understood and what is missing]
+
+❓ 3 Crucial Clarifying Questions
+--------------------------------
+1. [Question 1]
+   - A) Option A
+   - B) Option B
+2. [Question 2]
+   - A) Option A
+   - B) Option B
+```
+EOF
+
+echo -e "${GREEN}[Antigravity]${NC} Successfully installed global plugin."
 echo -e "${BLUE}[MindReader-Harness]${NC} Installation complete! 🎉"
