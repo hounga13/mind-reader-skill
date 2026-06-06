@@ -1,0 +1,7 @@
+
+# MindReader Harness Integration
+This workspace uses the MindReader Harness framework to auto-fill or interview for requirements.
+- Routing Logic: Refer to [.mindreader/skills/mindreader-orchestrator.md](file://.mindreader/skills/mindreader-orchestrator.md).
+- /auto Mode: Managed by [.mindreader/agents/context-filler.md](file://.mindreader/agents/context-filler.md).
+- /ask Mode: Managed by [.mindreader/agents/requirement-interviewer.md](file://.mindreader/agents/requirement-interviewer.md).
+
